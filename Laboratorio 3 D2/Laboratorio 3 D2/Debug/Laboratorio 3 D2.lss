@@ -1,0 +1,966 @@
+
+Laboratorio 3 D2.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .data         00000002  00800100  0000051e  000005b2  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  1 .text         0000051e  00000000  00000000  00000094  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .bss          00000006  00800102  00800102  000005b4  2**0
+                  ALLOC
+  3 .comment      00000030  00000000  00000000  000005b4  2**0
+                  CONTENTS, READONLY
+  4 .note.gnu.avr.deviceinfo 00000040  00000000  00000000  000005e4  2**2
+                  CONTENTS, READONLY
+  5 .debug_aranges 000000c8  00000000  00000000  00000624  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_info   00000cee  00000000  00000000  000006ec  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_abbrev 00000906  00000000  00000000  000013da  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_line   000008a4  00000000  00000000  00001ce0  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_frame  000001d0  00000000  00000000  00002584  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_str    00000608  00000000  00000000  00002754  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_loc    00000431  00000000  00000000  00002d5c  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_ranges 00000088  00000000  00000000  0000318d  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0c 94 3c 00 	jmp	0x78	; 0x78 <__ctors_end>
+   4:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+   8:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+   c:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  10:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  14:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  18:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  1c:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  20:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  24:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  28:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  2c:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  30:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  34:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  38:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  3c:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  40:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  44:	0c 94 be 01 	jmp	0x37c	; 0x37c <__vector_17>
+  48:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  4c:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  50:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  54:	0c 94 6c 01 	jmp	0x2d8	; 0x2d8 <__vector_21>
+  58:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  5c:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  60:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  64:	0c 94 59 00 	jmp	0xb2	; 0xb2 <__bad_interrupt>
+  68:	b3 00       	.word	0x00b3	; ????
+  6a:	84 00       	.word	0x0084	; ????
+  6c:	8a 00       	.word	0x008a	; ????
+  6e:	90 00       	.word	0x0090	; ????
+  70:	96 00       	.word	0x0096	; ????
+  72:	9c 00       	.word	0x009c	; ????
+  74:	a2 00       	.word	0x00a2	; ????
+  76:	a8 00       	.word	0x00a8	; ????
+
+00000078 <__ctors_end>:
+  78:	11 24       	eor	r1, r1
+  7a:	1f be       	out	0x3f, r1	; 63
+  7c:	cf ef       	ldi	r28, 0xFF	; 255
+  7e:	d8 e0       	ldi	r29, 0x08	; 8
+  80:	de bf       	out	0x3e, r29	; 62
+  82:	cd bf       	out	0x3d, r28	; 61
+
+00000084 <__do_copy_data>:
+  84:	11 e0       	ldi	r17, 0x01	; 1
+  86:	a0 e0       	ldi	r26, 0x00	; 0
+  88:	b1 e0       	ldi	r27, 0x01	; 1
+  8a:	ee e1       	ldi	r30, 0x1E	; 30
+  8c:	f5 e0       	ldi	r31, 0x05	; 5
+  8e:	02 c0       	rjmp	.+4      	; 0x94 <__do_copy_data+0x10>
+  90:	05 90       	lpm	r0, Z+
+  92:	0d 92       	st	X+, r0
+  94:	a2 30       	cpi	r26, 0x02	; 2
+  96:	b1 07       	cpc	r27, r17
+  98:	d9 f7       	brne	.-10     	; 0x90 <__do_copy_data+0xc>
+
+0000009a <__do_clear_bss>:
+  9a:	21 e0       	ldi	r18, 0x01	; 1
+  9c:	a2 e0       	ldi	r26, 0x02	; 2
+  9e:	b1 e0       	ldi	r27, 0x01	; 1
+  a0:	01 c0       	rjmp	.+2      	; 0xa4 <.do_clear_bss_start>
+
+000000a2 <.do_clear_bss_loop>:
+  a2:	1d 92       	st	X+, r1
+
+000000a4 <.do_clear_bss_start>:
+  a4:	a8 30       	cpi	r26, 0x08	; 8
+  a6:	b2 07       	cpc	r27, r18
+  a8:	e1 f7       	brne	.-8      	; 0xa2 <.do_clear_bss_loop>
+  aa:	0e 94 56 01 	call	0x2ac	; 0x2ac <main>
+  ae:	0c 94 8d 02 	jmp	0x51a	; 0x51a <_exit>
+
+000000b2 <__bad_interrupt>:
+  b2:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+000000b6 <ADC_init>:
+#include <util/delay.h>
+#include <avr/interrupt.h>
+#include <stdint.h>
+#include "ADC_2.h"
+
+void ADC_init(uint8_t Alin, uint8_t Ref, uint8_t Pin, uint8_t Act_interrup, uint8_t Prescaler){
+  b6:	0f 93       	push	r16
+	ADMUX = 0; //limpiar el registro del ADMUX
+  b8:	10 92 7c 00 	sts	0x007C, r1	; 0x80007c <__TEXT_REGION_LENGTH__+0x7f807c>
+	
+	//especificar la justificaci?n utilizada
+	if (!Alin){
+  bc:	81 11       	cpse	r24, r1
+  be:	06 c0       	rjmp	.+12     	; 0xcc <ADC_init+0x16>
+		ADMUX &= ~(1<<ADLAR); //juantificaci?n a la derecha
+  c0:	ac e7       	ldi	r26, 0x7C	; 124
+  c2:	b0 e0       	ldi	r27, 0x00	; 0
+  c4:	8c 91       	ld	r24, X
+  c6:	8f 7d       	andi	r24, 0xDF	; 223
+  c8:	8c 93       	st	X, r24
+  ca:	05 c0       	rjmp	.+10     	; 0xd6 <ADC_init+0x20>
+	}
+	else {
+		ADMUX |= (1<<ADLAR); //juatificaci?n a la izquierda
+  cc:	ac e7       	ldi	r26, 0x7C	; 124
+  ce:	b0 e0       	ldi	r27, 0x00	; 0
+  d0:	8c 91       	ld	r24, X
+  d2:	80 62       	ori	r24, 0x20	; 32
+  d4:	8c 93       	st	X, r24
+	}
+	
+	switch (Ref) //definir el voltaje de referencia con el que se comparar?
+  d6:	61 30       	cpi	r22, 0x01	; 1
+  d8:	19 f0       	breq	.+6      	; 0xe0 <ADC_init+0x2a>
+  da:	62 30       	cpi	r22, 0x02	; 2
+  dc:	39 f0       	breq	.+14     	; 0xec <ADC_init+0x36>
+  de:	0b c0       	rjmp	.+22     	; 0xf6 <ADC_init+0x40>
+	{
+		case 1:
+		ADMUX |= (1<<REFS0)|(1<<REFS1); //voltaje de referencia interna 1.1
+  e0:	ac e7       	ldi	r26, 0x7C	; 124
+  e2:	b0 e0       	ldi	r27, 0x00	; 0
+  e4:	8c 91       	ld	r24, X
+  e6:	80 6c       	ori	r24, 0xC0	; 192
+  e8:	8c 93       	st	X, r24
+		break;
+  ea:	05 c0       	rjmp	.+10     	; 0xf6 <ADC_init+0x40>
+		case 2:
+		ADMUX |= (1<<REFS0); //voltaje Vcc(5V)
+  ec:	ac e7       	ldi	r26, 0x7C	; 124
+  ee:	b0 e0       	ldi	r27, 0x00	; 0
+  f0:	8c 91       	ld	r24, X
+  f2:	80 64       	ori	r24, 0x40	; 64
+  f4:	8c 93       	st	X, r24
+		default:
+		break;
+	}
+	 //Seleccionar el pin del puerto C que se quiere utilizar.
+	switch(Pin){
+  f6:	50 e0       	ldi	r21, 0x00	; 0
+  f8:	48 30       	cpi	r20, 0x08	; 8
+  fa:	51 05       	cpc	r21, r1
+  fc:	78 f5       	brcc	.+94     	; 0x15c <ADC_init+0xa6>
+  fe:	fa 01       	movw	r30, r20
+ 100:	ec 5c       	subi	r30, 0xCC	; 204
+ 102:	ff 4f       	sbci	r31, 0xFF	; 255
+ 104:	0c 94 87 02 	jmp	0x50e	; 0x50e <__tablejump2__>
+		case 0:
+		//se apagaron los registros en el inicio del c?digo
+		break;
+		case 1:
+		ADMUX |= (1<<MUX0);
+ 108:	ec e7       	ldi	r30, 0x7C	; 124
+ 10a:	f0 e0       	ldi	r31, 0x00	; 0
+ 10c:	80 81       	ld	r24, Z
+ 10e:	81 60       	ori	r24, 0x01	; 1
+ 110:	80 83       	st	Z, r24
+		break;
+ 112:	29 c0       	rjmp	.+82     	; 0x166 <ADC_init+0xb0>
+		case 2:
+		ADMUX |= (1<<MUX1);
+ 114:	ec e7       	ldi	r30, 0x7C	; 124
+ 116:	f0 e0       	ldi	r31, 0x00	; 0
+ 118:	80 81       	ld	r24, Z
+ 11a:	82 60       	ori	r24, 0x02	; 2
+ 11c:	80 83       	st	Z, r24
+		break;
+ 11e:	23 c0       	rjmp	.+70     	; 0x166 <ADC_init+0xb0>
+		case 3:
+		ADMUX |= (1<<MUX0)|(1<<MUX1);
+ 120:	ec e7       	ldi	r30, 0x7C	; 124
+ 122:	f0 e0       	ldi	r31, 0x00	; 0
+ 124:	80 81       	ld	r24, Z
+ 126:	83 60       	ori	r24, 0x03	; 3
+ 128:	80 83       	st	Z, r24
+		break;
+ 12a:	1d c0       	rjmp	.+58     	; 0x166 <ADC_init+0xb0>
+		case 4:
+		ADMUX |= (1<<MUX2);
+ 12c:	ec e7       	ldi	r30, 0x7C	; 124
+ 12e:	f0 e0       	ldi	r31, 0x00	; 0
+ 130:	80 81       	ld	r24, Z
+ 132:	84 60       	ori	r24, 0x04	; 4
+ 134:	80 83       	st	Z, r24
+		break;
+ 136:	17 c0       	rjmp	.+46     	; 0x166 <ADC_init+0xb0>
+		case 5:
+		ADMUX |= (1<<MUX0)|(1<<MUX2);
+ 138:	ec e7       	ldi	r30, 0x7C	; 124
+ 13a:	f0 e0       	ldi	r31, 0x00	; 0
+ 13c:	80 81       	ld	r24, Z
+ 13e:	85 60       	ori	r24, 0x05	; 5
+ 140:	80 83       	st	Z, r24
+		break;
+ 142:	11 c0       	rjmp	.+34     	; 0x166 <ADC_init+0xb0>
+		case 6:
+		ADMUX |= (1<<MUX2)|(1<<MUX1);
+ 144:	ec e7       	ldi	r30, 0x7C	; 124
+ 146:	f0 e0       	ldi	r31, 0x00	; 0
+ 148:	80 81       	ld	r24, Z
+ 14a:	86 60       	ori	r24, 0x06	; 6
+ 14c:	80 83       	st	Z, r24
+		break;
+ 14e:	0b c0       	rjmp	.+22     	; 0x166 <ADC_init+0xb0>
+		case 7:
+		ADMUX |= (1<<MUX0)|(1<<MUX1)|(1<<MUX2);
+ 150:	ec e7       	ldi	r30, 0x7C	; 124
+ 152:	f0 e0       	ldi	r31, 0x00	; 0
+ 154:	80 81       	ld	r24, Z
+ 156:	87 60       	ori	r24, 0x07	; 7
+ 158:	80 83       	st	Z, r24
+		break;
+ 15a:	05 c0       	rjmp	.+10     	; 0x166 <ADC_init+0xb0>
+		default:
+		ADMUX |= (1<<MUX2)|(1<<MUX1);
+ 15c:	ec e7       	ldi	r30, 0x7C	; 124
+ 15e:	f0 e0       	ldi	r31, 0x00	; 0
+ 160:	80 81       	ld	r24, Z
+ 162:	86 60       	ori	r24, 0x06	; 6
+ 164:	80 83       	st	Z, r24
+		break;
+	}
+	//habilitar o no la ruitna de interrupci?n del ADC
+	ADCSRA = 0;
+ 166:	10 92 7a 00 	sts	0x007A, r1	; 0x80007a <__TEXT_REGION_LENGTH__+0x7f807a>
+	if (!Act_interrup){
+ 16a:	21 11       	cpse	r18, r1
+ 16c:	06 c0       	rjmp	.+12     	; 0x17a <ADC_init+0xc4>
+		ADCSRA &= ~(1<<ADIE); //interrupci?n deshabilitada 
+ 16e:	ea e7       	ldi	r30, 0x7A	; 122
+ 170:	f0 e0       	ldi	r31, 0x00	; 0
+ 172:	80 81       	ld	r24, Z
+ 174:	87 7f       	andi	r24, 0xF7	; 247
+ 176:	80 83       	st	Z, r24
+ 178:	05 c0       	rjmp	.+10     	; 0x184 <ADC_init+0xce>
+	}
+	else {
+		ADCSRA |= (1<<ADIE);	//	Habilitar interrupciones
+ 17a:	ea e7       	ldi	r30, 0x7A	; 122
+ 17c:	f0 e0       	ldi	r31, 0x00	; 0
+ 17e:	80 81       	ld	r24, Z
+ 180:	88 60       	ori	r24, 0x08	; 8
+ 182:	80 83       	st	Z, r24
+	}
+	
+	//configuraci?n del prescaler del ADC
+	switch (Prescaler){
+ 184:	00 31       	cpi	r16, 0x10	; 16
+ 186:	d9 f0       	breq	.+54     	; 0x1be <ADC_init+0x108>
+ 188:	38 f4       	brcc	.+14     	; 0x198 <ADC_init+0xe2>
+ 18a:	04 30       	cpi	r16, 0x04	; 4
+ 18c:	61 f0       	breq	.+24     	; 0x1a6 <ADC_init+0xf0>
+ 18e:	08 30       	cpi	r16, 0x08	; 8
+ 190:	81 f0       	breq	.+32     	; 0x1b2 <ADC_init+0xfc>
+ 192:	02 30       	cpi	r16, 0x02	; 2
+ 194:	61 f5       	brne	.+88     	; 0x1ee <ADC_init+0x138>
+ 196:	30 c0       	rjmp	.+96     	; 0x1f8 <ADC_init+0x142>
+ 198:	00 34       	cpi	r16, 0x40	; 64
+ 19a:	e9 f0       	breq	.+58     	; 0x1d6 <ADC_init+0x120>
+ 19c:	00 38       	cpi	r16, 0x80	; 128
+ 19e:	09 f1       	breq	.+66     	; 0x1e2 <ADC_init+0x12c>
+ 1a0:	00 32       	cpi	r16, 0x20	; 32
+ 1a2:	29 f5       	brne	.+74     	; 0x1ee <ADC_init+0x138>
+ 1a4:	12 c0       	rjmp	.+36     	; 0x1ca <ADC_init+0x114>
+		case 2:
+		break;
+		case 4:
+		ADCSRA |= (1<<ADPS1);
+ 1a6:	ea e7       	ldi	r30, 0x7A	; 122
+ 1a8:	f0 e0       	ldi	r31, 0x00	; 0
+ 1aa:	80 81       	ld	r24, Z
+ 1ac:	82 60       	ori	r24, 0x02	; 2
+ 1ae:	80 83       	st	Z, r24
+		break;
+ 1b0:	23 c0       	rjmp	.+70     	; 0x1f8 <ADC_init+0x142>
+		case 8:
+		ADCSRA |= (1<<ADPS1)|(1<<ADPS0);
+ 1b2:	ea e7       	ldi	r30, 0x7A	; 122
+ 1b4:	f0 e0       	ldi	r31, 0x00	; 0
+ 1b6:	80 81       	ld	r24, Z
+ 1b8:	83 60       	ori	r24, 0x03	; 3
+ 1ba:	80 83       	st	Z, r24
+		break;
+ 1bc:	1d c0       	rjmp	.+58     	; 0x1f8 <ADC_init+0x142>
+		case 16:
+		ADCSRA |= (1<<ADPS2);
+ 1be:	ea e7       	ldi	r30, 0x7A	; 122
+ 1c0:	f0 e0       	ldi	r31, 0x00	; 0
+ 1c2:	80 81       	ld	r24, Z
+ 1c4:	84 60       	ori	r24, 0x04	; 4
+ 1c6:	80 83       	st	Z, r24
+		break;
+ 1c8:	17 c0       	rjmp	.+46     	; 0x1f8 <ADC_init+0x142>
+		case 32:
+		ADCSRA |= (1<<ADPS2)| (1<<ADPS0);
+ 1ca:	ea e7       	ldi	r30, 0x7A	; 122
+ 1cc:	f0 e0       	ldi	r31, 0x00	; 0
+ 1ce:	80 81       	ld	r24, Z
+ 1d0:	85 60       	ori	r24, 0x05	; 5
+ 1d2:	80 83       	st	Z, r24
+		break;
+ 1d4:	11 c0       	rjmp	.+34     	; 0x1f8 <ADC_init+0x142>
+		case 64:
+		ADCSRA |= (1<<ADPS1) |(1<<ADPS2);
+ 1d6:	ea e7       	ldi	r30, 0x7A	; 122
+ 1d8:	f0 e0       	ldi	r31, 0x00	; 0
+ 1da:	80 81       	ld	r24, Z
+ 1dc:	86 60       	ori	r24, 0x06	; 6
+ 1de:	80 83       	st	Z, r24
+		break;
+ 1e0:	0b c0       	rjmp	.+22     	; 0x1f8 <ADC_init+0x142>
+		case 128:
+		ADCSRA |= (1<<ADPS1)|(1<<ADPS0)|(1<<ADPS2);
+ 1e2:	ea e7       	ldi	r30, 0x7A	; 122
+ 1e4:	f0 e0       	ldi	r31, 0x00	; 0
+ 1e6:	80 81       	ld	r24, Z
+ 1e8:	87 60       	ori	r24, 0x07	; 7
+ 1ea:	80 83       	st	Z, r24
+		break;
+ 1ec:	05 c0       	rjmp	.+10     	; 0x1f8 <ADC_init+0x142>
+		default:
+		ADCSRA |= (1<<ADPS1)|(1<<ADPS0)|(1<<ADPS2);
+ 1ee:	ea e7       	ldi	r30, 0x7A	; 122
+ 1f0:	f0 e0       	ldi	r31, 0x00	; 0
+ 1f2:	80 81       	ld	r24, Z
+ 1f4:	87 60       	ori	r24, 0x07	; 7
+ 1f6:	80 83       	st	Z, r24
+		break;
+	}
+	
+	ADCSRA |= (1<<ADEN)|(1<<ADSC); //Habilitar ADC e iniciar conversi?n
+ 1f8:	ea e7       	ldi	r30, 0x7A	; 122
+ 1fa:	f0 e0       	ldi	r31, 0x00	; 0
+ 1fc:	80 81       	ld	r24, Z
+ 1fe:	80 6c       	ori	r24, 0xC0	; 192
+ 200:	80 83       	st	Z, r24
+ 202:	0f 91       	pop	r16
+ 204:	08 95       	ret
+
+00000206 <setup>:
+		}
+	 }
+ }
+
+ void setup()
+	 {
+ 206:	0f 93       	push	r16
+	  cli(); //configurar puerto D y B 
+ 208:	f8 94       	cli
+	  DDRD |= (1<<PD2)|(1<<PD3)|(1<<PD4)|(1<<PD5)|(1<<PD6)|(1<<PD7); 
+ 20a:	8a b1       	in	r24, 0x0a	; 10
+ 20c:	8c 6f       	ori	r24, 0xFC	; 252
+ 20e:	8a b9       	out	0x0a, r24	; 10
+	  //configuración de D2 a D7 como salidas para los leds 
+	  DDRB |= (1<<PB0)|(1<<PB1); DDRB &= ~(1<<PB2); 
+ 210:	84 b1       	in	r24, 0x04	; 4
+ 212:	83 60       	ori	r24, 0x03	; 3
+ 214:	84 b9       	out	0x04, r24	; 4
+ 216:	84 b1       	in	r24, 0x04	; 4
+ 218:	8b 7f       	andi	r24, 0xFB	; 251
+ 21a:	84 b9       	out	0x04, r24	; 4
+	  // configuración de B0 y B1 como salida para los leds 
+	  PORTD &= ~((1<<PD2)|(1<<PD3)|(1<<PD4)|(1<<PD5)|(1<<PD6)|(1<<PD7)); 
+ 21c:	8b b1       	in	r24, 0x0b	; 11
+ 21e:	83 70       	andi	r24, 0x03	; 3
+ 220:	8b b9       	out	0x0b, r24	; 11
+	  //puerto D"-D7 inicialmente apagado 
+	  PORTB &= ~((1<<PB0)|(1<<PB1)); // PB0 a PB1 inicialmente apagado 
+ 222:	85 b1       	in	r24, 0x05	; 5
+ 224:	8c 7f       	andi	r24, 0xFC	; 252
+ 226:	85 b9       	out	0x05, r24	; 5
+	  //configuraci?n del puerto C 
+	  //pines A6 y A7 exclusivos para lecturas de ADC 
+	  DDRC= 0x00; 
+ 228:	17 b8       	out	0x07, r1	; 7
+	  // DDRC |= (1<<PC0)|(1<<PC1); 
+	  //Salidas y el resto como entradas 
+	  PORTC &= ~((1<<PC0)|(1<<PC1)); 
+ 22a:	88 b1       	in	r24, 0x08	; 8
+ 22c:	8c 7f       	andi	r24, 0xFC	; 252
+ 22e:	88 b9       	out	0x08, r24	; 8
+	  //configuracion del adc 
+	  ADC_init(1, 2, Pin_ADC, 1, 128); 
+ 230:	40 91 00 01 	lds	r20, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
+ 234:	00 e8       	ldi	r16, 0x80	; 128
+ 236:	21 e0       	ldi	r18, 0x01	; 1
+ 238:	62 e0       	ldi	r22, 0x02	; 2
+ 23a:	81 e0       	ldi	r24, 0x01	; 1
+ 23c:	0e 94 5b 00 	call	0xb6	; 0xb6 <ADC_init>
+	  UART_init(103); 
+ 240:	87 e6       	ldi	r24, 0x67	; 103
+ 242:	90 e0       	ldi	r25, 0x00	; 0
+ 244:	0e 94 75 02 	call	0x4ea	; 0x4ea <UART_init>
+	  sei();
+ 248:	78 94       	sei
+
+ 
+ }
+ 24a:	0f 91       	pop	r16
+ 24c:	08 95       	ret
+
+0000024e <refreshPORT>:
+ //NON INTERRUPT SUB-RUTINES
+
+void refreshPORT(uint8_t VALOR){
+	
+		// ---- PORTD bits PD2–PD7 ----
+		PORTD &= ~((1<<PD2)|(1<<PD3)|(1<<PD4)|(1<<PD5)|(1<<PD6)|(1<<PD7)); // limpiar
+ 24e:	9b b1       	in	r25, 0x0b	; 11
+ 250:	93 70       	andi	r25, 0x03	; 3
+ 252:	9b b9       	out	0x0b, r25	; 11
+
+		if(VALOR & (1<<0)) PORTD |= (1<<PD2);
+ 254:	80 ff       	sbrs	r24, 0
+ 256:	03 c0       	rjmp	.+6      	; 0x25e <refreshPORT+0x10>
+ 258:	9b b1       	in	r25, 0x0b	; 11
+ 25a:	94 60       	ori	r25, 0x04	; 4
+ 25c:	9b b9       	out	0x0b, r25	; 11
+		if(VALOR & (1<<1)) PORTD |= (1<<PD3);
+ 25e:	81 ff       	sbrs	r24, 1
+ 260:	03 c0       	rjmp	.+6      	; 0x268 <refreshPORT+0x1a>
+ 262:	9b b1       	in	r25, 0x0b	; 11
+ 264:	98 60       	ori	r25, 0x08	; 8
+ 266:	9b b9       	out	0x0b, r25	; 11
+		if(VALOR & (1<<2)) PORTD |= (1<<PD4);
+ 268:	82 ff       	sbrs	r24, 2
+ 26a:	03 c0       	rjmp	.+6      	; 0x272 <refreshPORT+0x24>
+ 26c:	9b b1       	in	r25, 0x0b	; 11
+ 26e:	90 61       	ori	r25, 0x10	; 16
+ 270:	9b b9       	out	0x0b, r25	; 11
+		if(VALOR & (1<<3)) PORTD |= (1<<PD5);
+ 272:	83 ff       	sbrs	r24, 3
+ 274:	03 c0       	rjmp	.+6      	; 0x27c <refreshPORT+0x2e>
+ 276:	9b b1       	in	r25, 0x0b	; 11
+ 278:	90 62       	ori	r25, 0x20	; 32
+ 27a:	9b b9       	out	0x0b, r25	; 11
+		if(VALOR & (1<<4)) PORTD |= (1<<PD6);
+ 27c:	84 ff       	sbrs	r24, 4
+ 27e:	03 c0       	rjmp	.+6      	; 0x286 <refreshPORT+0x38>
+ 280:	9b b1       	in	r25, 0x0b	; 11
+ 282:	90 64       	ori	r25, 0x40	; 64
+ 284:	9b b9       	out	0x0b, r25	; 11
+		if(VALOR & (1<<5)) PORTD |= (1<<PD7);
+ 286:	85 ff       	sbrs	r24, 5
+ 288:	03 c0       	rjmp	.+6      	; 0x290 <refreshPORT+0x42>
+ 28a:	9b b1       	in	r25, 0x0b	; 11
+ 28c:	90 68       	ori	r25, 0x80	; 128
+ 28e:	9b b9       	out	0x0b, r25	; 11
+
+		// ---- PORTB bits PB0–PB1 ----
+		PORTB &= ~((1<<PB0)|(1<<PB1)); // limpiar
+ 290:	95 b1       	in	r25, 0x05	; 5
+ 292:	9c 7f       	andi	r25, 0xFC	; 252
+ 294:	95 b9       	out	0x05, r25	; 5
+
+		if(VALOR & (1<<6)) PORTB |= (1<<PB0);
+ 296:	86 ff       	sbrs	r24, 6
+ 298:	03 c0       	rjmp	.+6      	; 0x2a0 <refreshPORT+0x52>
+ 29a:	95 b1       	in	r25, 0x05	; 5
+ 29c:	91 60       	ori	r25, 0x01	; 1
+ 29e:	95 b9       	out	0x05, r25	; 5
+		if(VALOR & (1<<7)) PORTB |= (1<<PB1);
+ 2a0:	88 23       	and	r24, r24
+ 2a2:	1c f4       	brge	.+6      	; 0x2aa <refreshPORT+0x5c>
+ 2a4:	85 b1       	in	r24, 0x05	; 5
+ 2a6:	82 60       	ori	r24, 0x02	; 2
+ 2a8:	85 b9       	out	0x05, r24	; 5
+ 2aa:	08 95       	ret
+
+000002ac <main>:
+void refreshPORT(uint8_t VALOR); 
+
+
+ int main(void)
+ {
+	setup();
+ 2ac:	0e 94 03 01 	call	0x206	; 0x206 <setup>
+	SPI_INIT(SPI_SLAVE_SS, SPI_DATA_ORDER_MSB, SPI_CLOCK_IDLE_LOW, SPI_CLOCK_FIRST_EDGE); //INICIALIZAR EL ESCLAVO
+ 2b0:	20 e0       	ldi	r18, 0x00	; 0
+ 2b2:	40 e0       	ldi	r20, 0x00	; 0
+ 2b4:	60 e0       	ldi	r22, 0x00	; 0
+ 2b6:	80 e4       	ldi	r24, 0x40	; 64
+ 2b8:	0e 94 15 02 	call	0x42a	; 0x42a <SPI_INIT>
+	SPCR |= (1<<SPIE);
+ 2bc:	8c b5       	in	r24, 0x2c	; 44
+ 2be:	80 68       	ori	r24, 0x80	; 128
+ 2c0:	8c bd       	out	0x2c, r24	; 44
+	 while (1)
+	 {
+	
+		
+
+		if(update_leds) {
+ 2c2:	80 91 02 01 	lds	r24, 0x0102	; 0x800102 <__data_end>
+ 2c6:	88 23       	and	r24, r24
+ 2c8:	e1 f3       	breq	.-8      	; 0x2c2 <main+0x16>
+			update_leds = 0;           // Limpiar bandera
+ 2ca:	10 92 02 01 	sts	0x0102, r1	; 0x800102 <__data_end>
+			refreshPORT(dato_uart);    // Actualizar LEDs
+ 2ce:	80 91 03 01 	lds	r24, 0x0103	; 0x800103 <dato_uart>
+ 2d2:	0e 94 27 01 	call	0x24e	; 0x24e <refreshPORT>
+ 2d6:	f5 cf       	rjmp	.-22     	; 0x2c2 <main+0x16>
+
+000002d8 <__vector_21>:
+	
+}
+
+ //interrupciones
+ ISR(ADC_vect)
+ {
+ 2d8:	1f 92       	push	r1
+ 2da:	0f 92       	push	r0
+ 2dc:	0f b6       	in	r0, 0x3f	; 63
+ 2de:	0f 92       	push	r0
+ 2e0:	11 24       	eor	r1, r1
+ 2e2:	0f 93       	push	r16
+ 2e4:	2f 93       	push	r18
+ 2e6:	3f 93       	push	r19
+ 2e8:	4f 93       	push	r20
+ 2ea:	5f 93       	push	r21
+ 2ec:	6f 93       	push	r22
+ 2ee:	7f 93       	push	r23
+ 2f0:	8f 93       	push	r24
+ 2f2:	9f 93       	push	r25
+ 2f4:	af 93       	push	r26
+ 2f6:	bf 93       	push	r27
+ 2f8:	ef 93       	push	r30
+ 2fa:	ff 93       	push	r31
+	 Lec_ADC=ADCH; //guardar el valor del ADC
+ 2fc:	80 91 79 00 	lds	r24, 0x0079	; 0x800079 <__TEXT_REGION_LENGTH__+0x7f8079>
+ 300:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <Lec_ADC>
+	 //Analizar que canal del ADC est? haciendo la lectura y guardar el valor en la variable correspondiente
+	 switch(Pin_ADC){
+ 304:	80 91 00 01 	lds	r24, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
+ 308:	86 30       	cpi	r24, 0x06	; 6
+ 30a:	19 f0       	breq	.+6      	; 0x312 <__vector_21+0x3a>
+ 30c:	87 30       	cpi	r24, 0x07	; 7
+ 30e:	31 f0       	breq	.+12     	; 0x31c <__vector_21+0x44>
+ 310:	09 c0       	rjmp	.+18     	; 0x324 <__vector_21+0x4c>
+	 case 6:
+	 P1 = Lec_ADC;
+ 312:	80 91 07 01 	lds	r24, 0x0107	; 0x800107 <Lec_ADC>
+ 316:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <P1>
+	 break;
+ 31a:	04 c0       	rjmp	.+8      	; 0x324 <__vector_21+0x4c>
+	 case 7:
+	 P2 = Lec_ADC;
+ 31c:	80 91 07 01 	lds	r24, 0x0107	; 0x800107 <Lec_ADC>
+ 320:	80 93 05 01 	sts	0x0105, r24	; 0x800105 <P2>
+	 break;
+	 default:
+	 break;
+	 }
+	 switch(Pin_ADC){
+ 324:	80 91 00 01 	lds	r24, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
+ 328:	86 30       	cpi	r24, 0x06	; 6
+ 32a:	19 f0       	breq	.+6      	; 0x332 <__vector_21+0x5a>
+ 32c:	87 30       	cpi	r24, 0x07	; 7
+ 32e:	29 f0       	breq	.+10     	; 0x33a <__vector_21+0x62>
+ 330:	08 c0       	rjmp	.+16     	; 0x342 <__vector_21+0x6a>
+	 case 6:
+	 Pin_ADC = 7;
+ 332:	87 e0       	ldi	r24, 0x07	; 7
+ 334:	80 93 00 01 	sts	0x0100, r24	; 0x800100 <__DATA_REGION_ORIGIN__>
+	 break;
+ 338:	07 c0       	rjmp	.+14     	; 0x348 <__vector_21+0x70>
+ 
+	 case 7:
+	 Pin_ADC = 6;
+ 33a:	86 e0       	ldi	r24, 0x06	; 6
+ 33c:	80 93 00 01 	sts	0x0100, r24	; 0x800100 <__DATA_REGION_ORIGIN__>
+	 break;
+ 340:	03 c0       	rjmp	.+6      	; 0x348 <__vector_21+0x70>
+ 
+	 default:
+	 Pin_ADC = 6;
+ 342:	86 e0       	ldi	r24, 0x06	; 6
+ 344:	80 93 00 01 	sts	0x0100, r24	; 0x800100 <__DATA_REGION_ORIGIN__>
+	 break;
+ }
+ ADC_init(1, 2, Pin_ADC, 1, 128);
+ 348:	40 91 00 01 	lds	r20, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
+ 34c:	00 e8       	ldi	r16, 0x80	; 128
+ 34e:	21 e0       	ldi	r18, 0x01	; 1
+ 350:	62 e0       	ldi	r22, 0x02	; 2
+ 352:	81 e0       	ldi	r24, 0x01	; 1
+ 354:	0e 94 5b 00 	call	0xb6	; 0xb6 <ADC_init>
+ //Se hace un mux para cambiar el canal del ADC que lee el valor del pot e iniciar la lectura nuevamente.
+ //en teoría ya guarda el valor del ADC en las variables P1 y P2, se verificará con los leds del pin D o el maestro. 
+ }
+ 358:	ff 91       	pop	r31
+ 35a:	ef 91       	pop	r30
+ 35c:	bf 91       	pop	r27
+ 35e:	af 91       	pop	r26
+ 360:	9f 91       	pop	r25
+ 362:	8f 91       	pop	r24
+ 364:	7f 91       	pop	r23
+ 366:	6f 91       	pop	r22
+ 368:	5f 91       	pop	r21
+ 36a:	4f 91       	pop	r20
+ 36c:	3f 91       	pop	r19
+ 36e:	2f 91       	pop	r18
+ 370:	0f 91       	pop	r16
+ 372:	0f 90       	pop	r0
+ 374:	0f be       	out	0x3f, r0	; 63
+ 376:	0f 90       	pop	r0
+ 378:	1f 90       	pop	r1
+ 37a:	18 95       	reti
+
+0000037c <__vector_17>:
+
+ISR(SPI_STC_vect)
+{
+ 37c:	1f 92       	push	r1
+ 37e:	0f 92       	push	r0
+ 380:	0f b6       	in	r0, 0x3f	; 63
+ 382:	0f 92       	push	r0
+ 384:	11 24       	eor	r1, r1
+ 386:	2f 93       	push	r18
+ 388:	3f 93       	push	r19
+ 38a:	4f 93       	push	r20
+ 38c:	5f 93       	push	r21
+ 38e:	6f 93       	push	r22
+ 390:	7f 93       	push	r23
+ 392:	8f 93       	push	r24
+ 394:	9f 93       	push	r25
+ 396:	af 93       	push	r26
+ 398:	bf 93       	push	r27
+ 39a:	ef 93       	push	r30
+ 39c:	ff 93       	push	r31
+	uint8_t data = SPDR;   // leer byte recibido
+ 39e:	9e b5       	in	r25, 0x2e	; 46
+	cli();
+ 3a0:	f8 94       	cli
+	switch(spi_estado)
+ 3a2:	80 91 04 01 	lds	r24, 0x0104	; 0x800104 <spi_estado>
+ 3a6:	88 23       	and	r24, r24
+ 3a8:	19 f0       	breq	.+6      	; 0x3b0 <__vector_17+0x34>
+ 3aa:	81 30       	cpi	r24, 0x01	; 1
+ 3ac:	f9 f0       	breq	.+62     	; 0x3ec <__vector_17+0x70>
+ 3ae:	27 c0       	rjmp	.+78     	; 0x3fe <__vector_17+0x82>
+	{
+		case 0: // esperando COMANDO
+		switch(data)
+ 3b0:	91 30       	cpi	r25, 0x01	; 1
+ 3b2:	61 f0       	breq	.+24     	; 0x3cc <__vector_17+0x50>
+ 3b4:	18 f0       	brcs	.+6      	; 0x3bc <__vector_17+0x40>
+ 3b6:	92 30       	cpi	r25, 0x02	; 2
+ 3b8:	89 f0       	breq	.+34     	; 0x3dc <__vector_17+0x60>
+ 3ba:	15 c0       	rjmp	.+42     	; 0x3e6 <__vector_17+0x6a>
+		{
+			case 0:
+			SPDR = P1;   // enviar potenciómetro 1
+ 3bc:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <P1>
+ 3c0:	8e bd       	out	0x2e, r24	; 46
+			//dato_uart=3;
+			refreshPORT(dato_uart);
+ 3c2:	80 91 03 01 	lds	r24, 0x0103	; 0x800103 <dato_uart>
+ 3c6:	0e 94 27 01 	call	0x24e	; 0x24e <refreshPORT>
+			
+			break;
+ 3ca:	1d c0       	rjmp	.+58     	; 0x406 <__EEPROM_REGION_LENGTH__+0x6>
+			
+			case 1:
+			SPDR = P2;   // enviar potenciómetro 2
+ 3cc:	80 91 05 01 	lds	r24, 0x0105	; 0x800105 <P2>
+ 3d0:	8e bd       	out	0x2e, r24	; 46
+			//dato_uart=4;
+			refreshPORT(dato_uart);
+ 3d2:	80 91 03 01 	lds	r24, 0x0103	; 0x800103 <dato_uart>
+ 3d6:	0e 94 27 01 	call	0x24e	; 0x24e <refreshPORT>
+			break;
+ 3da:	15 c0       	rjmp	.+42     	; 0x406 <__EEPROM_REGION_LENGTH__+0x6>
+			
+			case 2:
+			SPDR = 0x00;  // IMPORTANTE: enviar respuesta al maestro
+ 3dc:	1e bc       	out	0x2e, r1	; 46
+			spi_estado = 1; // siguiente byte será DATO UART
+ 3de:	81 e0       	ldi	r24, 0x01	; 1
+ 3e0:	80 93 04 01 	sts	0x0104, r24	; 0x800104 <spi_estado>
+			break;
+ 3e4:	10 c0       	rjmp	.+32     	; 0x406 <__EEPROM_REGION_LENGTH__+0x6>
+			
+			default:
+			SPDR = 0xFF; // respuesta por defecto
+ 3e6:	8f ef       	ldi	r24, 0xFF	; 255
+ 3e8:	8e bd       	out	0x2e, r24	; 46
+			break;
+ 3ea:	0d c0       	rjmp	.+26     	; 0x406 <__EEPROM_REGION_LENGTH__+0x6>
+		}
+		break;
+		
+		case 1: // esperando DATO UART
+		dato_uart = data;
+ 3ec:	90 93 03 01 	sts	0x0103, r25	; 0x800103 <dato_uart>
+		update_leds = 1;
+ 3f0:	81 e0       	ldi	r24, 0x01	; 1
+ 3f2:	80 93 02 01 	sts	0x0102, r24	; 0x800102 <__data_end>
+		//refreshPORT(dato_uart); // mostrar en LEDs
+		spi_estado = 0;    // volver a esperar comando
+ 3f6:	10 92 04 01 	sts	0x0104, r1	; 0x800104 <spi_estado>
+		SPDR = 0x00;       // enviar respuesta al maestro
+ 3fa:	1e bc       	out	0x2e, r1	; 46
+		break;
+ 3fc:	04 c0       	rjmp	.+8      	; 0x406 <__EEPROM_REGION_LENGTH__+0x6>
+		
+		default:
+		spi_estado = 0;
+ 3fe:	10 92 04 01 	sts	0x0104, r1	; 0x800104 <spi_estado>
+		SPDR = 0xFF;
+ 402:	8f ef       	ldi	r24, 0xFF	; 255
+ 404:	8e bd       	out	0x2e, r24	; 46
+		break;
+	}
+	sei();
+ 406:	78 94       	sei
+ 408:	ff 91       	pop	r31
+ 40a:	ef 91       	pop	r30
+ 40c:	bf 91       	pop	r27
+ 40e:	af 91       	pop	r26
+ 410:	9f 91       	pop	r25
+ 412:	8f 91       	pop	r24
+ 414:	7f 91       	pop	r23
+ 416:	6f 91       	pop	r22
+ 418:	5f 91       	pop	r21
+ 41a:	4f 91       	pop	r20
+ 41c:	3f 91       	pop	r19
+ 41e:	2f 91       	pop	r18
+ 420:	0f 90       	pop	r0
+ 422:	0f be       	out	0x3f, r0	; 63
+ 424:	0f 90       	pop	r0
+ 426:	1f 90       	pop	r1
+ 428:	18 95       	reti
+
+0000042a <SPI_INIT>:
+#include <stdio.h>
+#include "SPI.h"
+//Librería basada en el codigo visto en clase con Pablo
+void SPI_INIT(Spi_Type sType, Spi_Data_Order sDataOrder, Spi_Clock_Polarity SClockPolarity, Spi_Clock_Phase sClockPhase){
+	//Seleccionar el tipo de spi a utilizar
+	if (sType & (1<<MSTR))//Si es maestro
+ 42a:	84 ff       	sbrs	r24, 4
+ 42c:	4e c0       	rjmp	.+156    	; 0x4ca <SPI_INIT+0xa0>
+	{
+		DDRB |= (1<<DDB3)|(1<<DDB5)|(1<<DDB2);	//MOSI, SCK, NEGADO_SS
+ 42e:	94 b1       	in	r25, 0x04	; 4
+ 430:	9c 62       	ori	r25, 0x2C	; 44
+ 432:	94 b9       	out	0x04, r25	; 4
+		DDRB &= ~(1<<DDB4); //MISO
+ 434:	94 b1       	in	r25, 0x04	; 4
+ 436:	9f 7e       	andi	r25, 0xEF	; 239
+ 438:	94 b9       	out	0x04, r25	; 4
+		SPCR |= (1<<MSTR);	//MASTER
+ 43a:	9c b5       	in	r25, 0x2c	; 44
+ 43c:	90 61       	ori	r25, 0x10	; 16
+ 43e:	9c bd       	out	0x2c, r25	; 44
+		
+		uint8_t temp= sType & 0b00000111;
+ 440:	87 70       	andi	r24, 0x07	; 7
+		switch(temp){
+ 442:	83 30       	cpi	r24, 0x03	; 3
+ 444:	d1 f0       	breq	.+52     	; 0x47a <SPI_INIT+0x50>
+ 446:	28 f4       	brcc	.+10     	; 0x452 <SPI_INIT+0x28>
+ 448:	88 23       	and	r24, r24
+ 44a:	49 f0       	breq	.+18     	; 0x45e <SPI_INIT+0x34>
+ 44c:	81 30       	cpi	r24, 0x01	; 1
+ 44e:	71 f0       	breq	.+28     	; 0x46c <SPI_INIT+0x42>
+ 450:	45 c0       	rjmp	.+138    	; 0x4dc <SPI_INIT+0xb2>
+ 452:	85 30       	cpi	r24, 0x05	; 5
+ 454:	31 f1       	breq	.+76     	; 0x4a2 <SPI_INIT+0x78>
+ 456:	d8 f0       	brcs	.+54     	; 0x48e <SPI_INIT+0x64>
+ 458:	86 30       	cpi	r24, 0x06	; 6
+ 45a:	69 f1       	breq	.+90     	; 0x4b6 <SPI_INIT+0x8c>
+ 45c:	3f c0       	rjmp	.+126    	; 0x4dc <SPI_INIT+0xb2>
+			case 0:	//DIV2
+			SPCR &= ~((1<<SPR1)|(1<<SPR0));
+ 45e:	8c b5       	in	r24, 0x2c	; 44
+ 460:	8c 7f       	andi	r24, 0xFC	; 252
+ 462:	8c bd       	out	0x2c, r24	; 44
+			SPSR |= (1<<SPI2X);
+ 464:	8d b5       	in	r24, 0x2d	; 45
+ 466:	81 60       	ori	r24, 0x01	; 1
+ 468:	8d bd       	out	0x2d, r24	; 45
+			break;
+ 46a:	38 c0       	rjmp	.+112    	; 0x4dc <SPI_INIT+0xb2>
+			
+			case 1: //DIV4
+			SPCR &= ~((1<<SPR1)|(1<<SPR0));
+ 46c:	8c b5       	in	r24, 0x2c	; 44
+ 46e:	8c 7f       	andi	r24, 0xFC	; 252
+ 470:	8c bd       	out	0x2c, r24	; 44
+			SPSR &= ~(1<<SPI2X);
+ 472:	8d b5       	in	r24, 0x2d	; 45
+ 474:	8e 7f       	andi	r24, 0xFE	; 254
+ 476:	8d bd       	out	0x2d, r24	; 45
+			break;
+ 478:	31 c0       	rjmp	.+98     	; 0x4dc <SPI_INIT+0xb2>
+			
+			case 3:
+			SPCR |= (1<<SPR0);
+ 47a:	8c b5       	in	r24, 0x2c	; 44
+ 47c:	81 60       	ori	r24, 0x01	; 1
+ 47e:	8c bd       	out	0x2c, r24	; 44
+			SPCR &= ~(1<<SPR1);
+ 480:	8c b5       	in	r24, 0x2c	; 44
+ 482:	8d 7f       	andi	r24, 0xFD	; 253
+ 484:	8c bd       	out	0x2c, r24	; 44
+			SPSR &= ~(1<<SPI2X);
+ 486:	8d b5       	in	r24, 0x2d	; 45
+ 488:	8e 7f       	andi	r24, 0xFE	; 254
+ 48a:	8d bd       	out	0x2d, r24	; 45
+			break;
+ 48c:	27 c0       	rjmp	.+78     	; 0x4dc <SPI_INIT+0xb2>
+			
+			case 4:
+			SPCR &= ~(1<<SPR0);
+ 48e:	8c b5       	in	r24, 0x2c	; 44
+ 490:	8e 7f       	andi	r24, 0xFE	; 254
+ 492:	8c bd       	out	0x2c, r24	; 44
+			SPCR |= (1<<SPR1);
+ 494:	8c b5       	in	r24, 0x2c	; 44
+ 496:	82 60       	ori	r24, 0x02	; 2
+ 498:	8c bd       	out	0x2c, r24	; 44
+			SPSR |= (1<<SPI2X);
+ 49a:	8d b5       	in	r24, 0x2d	; 45
+ 49c:	81 60       	ori	r24, 0x01	; 1
+ 49e:	8d bd       	out	0x2d, r24	; 45
+			break;
+ 4a0:	1d c0       	rjmp	.+58     	; 0x4dc <SPI_INIT+0xb2>
+			
+			case 5:	//DIV64
+			SPCR &= ~(1<<SPR0);
+ 4a2:	8c b5       	in	r24, 0x2c	; 44
+ 4a4:	8e 7f       	andi	r24, 0xFE	; 254
+ 4a6:	8c bd       	out	0x2c, r24	; 44
+			SPCR |= (1<<SPR1);
+ 4a8:	8c b5       	in	r24, 0x2c	; 44
+ 4aa:	82 60       	ori	r24, 0x02	; 2
+ 4ac:	8c bd       	out	0x2c, r24	; 44
+			SPSR &= ~(1<<SPI2X);
+ 4ae:	8d b5       	in	r24, 0x2d	; 45
+ 4b0:	8e 7f       	andi	r24, 0xFE	; 254
+ 4b2:	8d bd       	out	0x2d, r24	; 45
+			break;
+ 4b4:	13 c0       	rjmp	.+38     	; 0x4dc <SPI_INIT+0xb2>
+			
+			case 6:	//DIV128
+			SPCR |= (1<<SPR0);
+ 4b6:	8c b5       	in	r24, 0x2c	; 44
+ 4b8:	81 60       	ori	r24, 0x01	; 1
+ 4ba:	8c bd       	out	0x2c, r24	; 44
+			SPCR |= (1<<SPR1);
+ 4bc:	8c b5       	in	r24, 0x2c	; 44
+ 4be:	82 60       	ori	r24, 0x02	; 2
+ 4c0:	8c bd       	out	0x2c, r24	; 44
+			SPSR &= ~(1<<SPI2X);
+ 4c2:	8d b5       	in	r24, 0x2d	; 45
+ 4c4:	8e 7f       	andi	r24, 0xFE	; 254
+ 4c6:	8d bd       	out	0x2d, r24	; 45
+			break;
+ 4c8:	09 c0       	rjmp	.+18     	; 0x4dc <SPI_INIT+0xb2>
+		}
+	}
+	else//SI ES MODO SCLAVO
+	{
+		DDRB |= (1<<DDB4); //MISO
+ 4ca:	84 b1       	in	r24, 0x04	; 4
+ 4cc:	80 61       	ori	r24, 0x10	; 16
+ 4ce:	84 b9       	out	0x04, r24	; 4
+		DDRB &=~ (1<<DDB3)|(1<<DDB5)|(1<<DDB2);	//MOSI, SCK, NEGADO_SS
+ 4d0:	84 b1       	in	r24, 0x04	; 4
+ 4d2:	87 7f       	andi	r24, 0xF7	; 247
+ 4d4:	84 b9       	out	0x04, r24	; 4
+		SPCR &=~(1<<MSTR);	//ESCLAVO
+ 4d6:	8c b5       	in	r24, 0x2c	; 44
+ 4d8:	8f 7e       	andi	r24, 0xEF	; 239
+ 4da:	8c bd       	out	0x2c, r24	; 44
+	}
+	//Enable SPI, Data Order, Clock Polarity, Clock Phase
+	SPCR |= (1<<SPE)|sDataOrder|SClockPolarity|sClockPhase;
+ 4dc:	8c b5       	in	r24, 0x2c	; 44
+ 4de:	46 2b       	or	r20, r22
+ 4e0:	24 2b       	or	r18, r20
+ 4e2:	28 2b       	or	r18, r24
+ 4e4:	20 64       	ori	r18, 0x40	; 64
+ 4e6:	2c bd       	out	0x2c, r18	; 44
+ 4e8:	08 95       	ret
+
+000004ea <UART_init>:
+ *  Author: Lenovo
+ */ 
+#include "uart.h"
+
+void UART_init(uint16_t ubrr)
+{
+ 4ea:	9c 01       	movw	r18, r24
+	// Configurar pines
+	DDRD |= (1<<DDD1);   // TX como salida
+ 4ec:	9a b1       	in	r25, 0x0a	; 10
+ 4ee:	92 60       	ori	r25, 0x02	; 2
+ 4f0:	9a b9       	out	0x0a, r25	; 10
+	DDRD &= ~(1<<DDD0);  // RX como entrada
+ 4f2:	9a b1       	in	r25, 0x0a	; 10
+ 4f4:	9e 7f       	andi	r25, 0xFE	; 254
+ 4f6:	9a b9       	out	0x0a, r25	; 10
+
+	// Baud rate
+	UBRR0 = ubrr;
+ 4f8:	30 93 c5 00 	sts	0x00C5, r19	; 0x8000c5 <__TEXT_REGION_LENGTH__+0x7f80c5>
+ 4fc:	20 93 c4 00 	sts	0x00C4, r18	; 0x8000c4 <__TEXT_REGION_LENGTH__+0x7f80c4>
+
+	// Habilitar RX, TX e interrupción RX
+	UCSR0B = (1<<RXEN0) | (1<<TXEN0) | (1<<RXCIE0);
+ 500:	88 e9       	ldi	r24, 0x98	; 152
+ 502:	80 93 c1 00 	sts	0x00C1, r24	; 0x8000c1 <__TEXT_REGION_LENGTH__+0x7f80c1>
+
+	// 8 bits, sin paridad, 1 stop bit
+	UCSR0C = (1<<UCSZ01) | (1<<UCSZ00);
+ 506:	86 e0       	ldi	r24, 0x06	; 6
+ 508:	80 93 c2 00 	sts	0x00C2, r24	; 0x8000c2 <__TEXT_REGION_LENGTH__+0x7f80c2>
+ 50c:	08 95       	ret
+
+0000050e <__tablejump2__>:
+ 50e:	ee 0f       	add	r30, r30
+ 510:	ff 1f       	adc	r31, r31
+ 512:	05 90       	lpm	r0, Z+
+ 514:	f4 91       	lpm	r31, Z
+ 516:	e0 2d       	mov	r30, r0
+ 518:	09 94       	ijmp
+
+0000051a <_exit>:
+ 51a:	f8 94       	cli
+
+0000051c <__stop_program>:
+ 51c:	ff cf       	rjmp	.-2      	; 0x51c <__stop_program>
